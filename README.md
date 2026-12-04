@@ -1,4 +1,6 @@
-# APMI-TTL – Per-Mesh Transparency Library
+# APMI-TTL · 角色 MOD 逐网格半透明前置
+
+[![简体中文](https://img.shields.io/badge/%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-0969da?style=for-the-badge)](./README.md) [![English](https://img.shields.io/badge/English-57606a?style=for-the-badge)](./README.en.md)
 
 [![Stars](https://img.shields.io/github/stars/Farewell-in-a-Dream/APMI-TTL?style=flat&logo=github)](https://github.com/Farewell-in-a-Dream/APMI-TTL/stargazers)
 [![Issues](https://img.shields.io/github/issues/Farewell-in-a-Dream/APMI-TTL?style=flat)](https://github.com/Farewell-in-a-Dream/APMI-TTL/issues)
@@ -7,37 +9,31 @@
 ![Tested loader](https://img.shields.io/badge/APMI-1.2.2.26-3779AC)
 [![License](https://img.shields.io/badge/license-mod%20use%20only-7952A8)](LICENSE.txt)
 
-By **Farewell in a Dream**.
+作者 **Farewell in a Dream**
 
-Set opacity from **0** (fully transparent) to **255** (fully opaque) for individual character meshes in *Azur Promilia*. Mods supply an integer when they draw the part. The original material provides the color, so authors can preserve the diffuse and normal-map channels.
-
-**APMITTL 接口 2** 让《蓝色星原：旅谣》角色 MOD 按网格设置不透明度。只安装前置时没有全局绘制回调。兼容性已在 APMI 1.2.2.26 下验证。
+APMI-TTL 让《蓝色星原：旅谣》的角色 MOD 按网格指定不透明度，从 `0`（完全透明）到 `255`（完全不透明）。例如外披填 `100`，袖口填 `192`，金属扣继续按原材质绘制。多个角色可以共用一份前置。
 
 <a id="downloads"></a>
 
-## Downloads / 下载
+## 下载与安装
 
-Download **[APMITTL.zip](https://github.com/Farewell-in-a-Dream/APMI-TTL/releases/latest/download/APMITTL.zip)** from [Releases](https://github.com/Farewell-in-a-Dream/APMI-TTL/releases). Extract it under the game loader’s `Mods` directory. The installed entry point should be `Mods/APMITTL/APMITTL.ini`. Multiple character mods can share one installation.
+**[下载 APMITTL.zip](https://github.com/Farewell-in-a-Dream/APMI-TTL/releases/latest/download/APMITTL.zip)** · [发行说明](https://github.com/Farewell-in-a-Dream/APMI-TTL/releases/latest) · [中文作者手册](docs/APMITTL-Author-Guide-zh-CN.md)
 
-在本仓库的 Releases 页面下载 **APMITTL.zip** 并解压到蓝原加载器的 `Mods`。角色 MOD 单独安装。更新文件后，正在运行的游戏可按一次 **F10** 重载。
+将压缩包解压到蓝原加载器的 `Mods`，确认入口位于 `Mods/APMITTL/APMITTL.ini`。角色包单独安装。游戏运行中替换文件后，可按一次 **F10** 重载。当前运行库接口为 **2**，已验证加载器为 **APMI 1.2.2.26**。
 
-[中文作者手册](docs/APMITTL-Author-Guide-zh-CN.md) · [English author’s guide](docs/APMITTL-Author-Guide-en.md)
+## 主要功能
 
-## How it works / 实现方式
-
-| 特色 / Feature | 行为 / Behavior |
+| 功能 | 行为 |
 |---|---|
-| 逐网格不透明度 · Per-mesh opacity | 披纱可填 `100`、袖口填 `192`，金属扣沿用原材质。A cape and its trim can share textures while using different opacities. |
-| 角色主动调用 · Opt-in draws | 角色提交选中的子网格后才参与合成。Installing the runtime by itself adds no per-frame callbacks. |
-| 深度遮挡 · Depth-aware blending | 透明层按深度从远到近混合。Opaque scene geometry occludes surfaces behind it. |
-| 材质兼容 · Material compatibility | 保留原材质颜色，不占用底色或法线图的 Alpha 通道。The runtime uses no `ShaderRegex` rewrite. |
+| 逐网格不透明度 | 共用同一张贴图的外披与饰边，也可以分别设置不透明度。 |
+| 按角色调用 | 角色 MOD 显式提交选中的子网格。单装前置时没有每帧回调。 |
+| 按深度混合 | 实体遮挡后方的透明表面，可见层从远到近合成。 |
+| 材质兼容 | 保留原材质颜色，底色图和法线图的 Alpha 通道仍可用于原有效果。 |
 
-A character mod calls `CommandList\APMITTL\DrawV2` for its selected submesh. The runtime captures front and back surfaces, tests them against scene depth, and composites visible layers from far to near. The character mod registers an exact scene shader hash for timing and issues notifications only when it submitted geometry that frame. The runtime uses no `ShaderRegex`. The guides cover the required callbacks, layer limits and testing.
+## 实现方式
 
-## License / 使用许可
+角色调用 `CommandList\APMITTL\DrawV2` 后，前置分别捕获网格正面和背面的颜色与深度。角色包通过精确的场景着色器哈希识别合成时机，只在本帧实际提交过几何时通知前置。APMI-TTL 不使用 `ShaderRegex`。具体回调、层数限制和测试方法见作者手册。
 
-**免费和收费 MOD 均可使用 APMITTL。TTL 本体及其改名、修改或重新打包的版本禁止售卖。** 请将玩家引导到官方发布页免费下载前置。本项目公开源码，使用范围限于游戏 MOD。在适用法律允许的最大范围内，TTL 按现状提供，作者不承担使用所产生的责任。
+## 使用许可
 
-**Free and paid mods may use APMITTL. Selling TTL itself, including renamed, modified or repackaged versions, is prohibited.** Players can download the runtime free of charge from the official release page. The source is available under a mod-use-only license with a disclaimer of warranty and liability.
-
-[完整中英文使用许可 / Full license](LICENSE.txt)
+**免费和收费 MOD 均可使用 APMI-TTL；禁止出售 TTL 本体及其修改、改名或重新打包的版本。** 请引导玩家从本项目的发行页免费获取前置。源码公开，限游戏 MOD 用途。在适用法律允许的最大范围内，TTL 按现状提供，作者不承担因使用所产生的责任。[完整许可](LICENSE.txt)
