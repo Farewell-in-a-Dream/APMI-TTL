@@ -1,0 +1,37 @@
+APMITTL 使用许可 / APMITTL Mod-Use License
+版本 1.0 / Version 1.0
+Copyright © 2026 Farewell in a Dream
+
+中文
+
+适用范围
+本许可适用于本仓库中的 APMITTL 运行时代码、着色器以及由该代码打包得到的前置文件（以下合称“TTL”）。版权归相应权利人所有。
+
+允许的用途
+你可以免费获取、查看和使用 TTL，作为制作、测试及游玩游戏 MOD 所需的前置。你可以发布免费 MOD、销售自己制作的 MOD，或为自己制作的 MOD 收费。这些 MOD 可以调用 TTL 的公开接口。请让玩家从本项目的官方发布页免费获取 TTL。
+
+禁止售卖 TTL
+不得以任何形式就 TTL 本体、其代码或其修改版本收取费用。这包括单独售卖、改名转售、重新打包售卖，以及将 TTL 本体或其修改版本放进付费下载、会员专享附件或收费合集。收费 MOD 可以免费链接到官方 TTL 下载页；你的收费对象应当是你自己的 MOD 作品。
+
+其他用途
+本许可授予的使用范围限于上述 MOD 用途。其他用途须另行获得权利人的许可。本许可不限制用户按 GitHub 服务条款在站内查看或 fork 公开仓库。站内 fork 同样不构成售卖 TTL 的授权。
+
+无担保及责任限制
+TTL 按现状提供。在适用法律允许的最大范围内，作者和贡献者不作任何明示或默示的担保，亦不对因使用、修改、分发或无法使用 TTL 而产生的损失、索赔或其他责任承担责任。
+
+English
+
+Scope
+This license covers the APMITTL runtime code and shaders in this repository and runtime packages built from that code (collectively, “TTL”). Copyright remains with the respective rights holders.
+
+Permitted use
+You may obtain, inspect, and use TTL free of charge as a dependency for making, testing, and playing game mods. You may distribute your own mods free of charge or sell or charge for your own mods. Those mods may call TTL’s public interface. Direct players to this project’s official release page to obtain TTL free of charge.
+
+No sale of TTL
+You may not charge for TTL itself, its code, or a modified version of it. This includes selling it on its own, reselling it under another name, charging for a repackaged copy, or including TTL itself or a modified version in a paid download, members-only paid attachment, or paid collection. A paid mod may link to the official free TTL download. Any charge must be for your own mod.
+
+Other uses
+The permission granted here is limited to the mod uses described above. Other uses require separate permission from the rights holder. This license does not limit viewing or forking a public repository on GitHub under GitHub’s terms of service. Such a fork grants no permission to sell TTL.
+
+No warranty or liability
+TTL is provided as is. To the maximum extent permitted by applicable law, the authors and contributors give no express or implied warranty and accept no liability for loss, claims, or other liability arising from the use, modification, distribution, or inability to use TTL.
