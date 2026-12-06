@@ -13,17 +13,18 @@
 
 APMI-TTL 让《蓝色星原：旅谣》的 MOD 作者按网格设置不透明度。例如给外披填 `100`，就是约 39% 不透明，金属扣仍用原材质。用固定值不需要滑块、面板或指定的 Blender 插件。
 
-## 接口 5 相比上一版改了什么？
+## 更新内容
 
-- **接口 4 → 5：修复天空盖住衣边。** 半透明衣物在身体前能看见、伸到天空背景上却缺一截，是天空后画造成的。接口 5 让这件衣物在对应天空画完后再合成，不用改贴图或调高不透明度。
-- **如果从接口 2 升级**：接口 3 新增二值遮罩，蕾丝的白孔保持透明，黑色布面用作者设定的值；接口 4 新增薄布模式，避免同一片布正反面叠画出深色硬线。普通固定不透明度沿用原来的 `DrawV2`。
+- 修复了**半透明披风在人物身前看得见，伸到天空背景上却会缺一截**的问题。
+- 新增 **DDS 透明遮罩**。想让蕾丝的孔完全透空，就在黑白 DDS 上把孔画成白色、布面画成黑色。白色部分完全透明，黑色部分保留你给衣物设置的不透明度。
 
 <a id="downloads"></a>
 
 ## 怎么用
 
-- **玩家：** 安装角色 MOD，把 [APMITTL.zip](https://github.com/Farewell-in-a-Dream/APMI-TTL/releases/latest/download/APMITTL.zip) 解压到加载器的 `Mods`，确认有 `Mods/APMITTL/APMITTL.ini` 和同目录的完整 `shaders/`。多个角色只装一份。要修复天空前缺边，**前置选接口 5，角色包也要换成作者已适配的版本**。游戏开着时按一次 **F10**。[发行说明](https://github.com/Farewell-in-a-Dream/APMI-TTL/releases/latest)
-- **作者：** 普通半透明只需让目标网格用 `DrawV2`，把 `opacity` 设为所需数值（`0` 隐藏，`255` 不透明）。有镂空遮罩才选 `DrawV3`，双面薄布选 `DrawV4`。旧包已有的固定值不用改；要修复天空缺边，更新角色的[场景回调](docs/APMITTL-Author-Guide-zh-CN.md#callbacks)。第一次接入可直接看[固定值的完整 INI 示例](docs/APMITTL-Author-Guide-zh-CN.md#abi)。
+**玩家：** 把 [APMITTL.zip](https://github.com/Farewell-in-a-Dream/APMI-TTL/releases/latest/download/APMITTL.zip) 完整解压到加载器的 `Mods`，同时更新角色 MOD。要看到披风修复，角色包也需要作者适配。游戏开着时按一次 **F10**。
+
+**作者：** 整件披风只想统一半透明，直接填不透明度就行，不需要遮罩或滑块。只有想让某些地方完全透空时，才给那件衣物指定黑白 DDS。 [手写 INI 示例](docs/APMITTL-Author-Guide-zh-CN.md#abi) · [旧角色包怎样适配](docs/APMITTL-Author-Guide-zh-CN.md#callbacks)
 
 ## 使用许可
 

@@ -13,17 +13,18 @@ By **Farewell in a Dream**
 
 APMI-TTL lets an *Azur Promilia* mod author set the opacity of each mesh. A cape set to `100` has about 39% opacity; its metal clasp can keep the original material. A fixed value needs no slider, menu, or particular Blender add-on.
 
-## What changed in interface 5?
+## What changed
 
-- **Interface 4 → 5: fixed missing fabric edges against the sky.** A translucent cape could look right over the body but disappear where the sky was drawn over it. The new callbacks composite the fabric after the sky. No texture edits or higher opacity are needed.
-- **Coming from interface 2?** Interface 3 added binary masks: white lace holes stay open while black fabric uses the authored opacity. Interface 4 added thin-fabric mode so the two sides of one piece do not blend twice and leave a dark seam. Plain fixed opacity still uses `DrawV2`.
+- Fixed a translucent cape looking right in front of the character but disappearing in places against the sky.
+- Added **DDS transparency masks**. To cut holes in lace, paint the holes white and the fabric black in a black-and-white DDS. White areas are fully transparent; black areas keep the opacity you set for the garment.
 
 <a id="downloads"></a>
 
 ## How to use it
 
-- **Players:** Install the character mod and extract [APMITTL.zip](https://github.com/Farewell-in-a-Dream/APMI-TTL/releases/latest/download/APMITTL.zip) into the loader’s `Mods` folder. Look for `Mods/APMITTL/APMITTL.ini`; keep the entire `shaders/` folder next to it. One copy serves all characters. For the sky fix, use an interface 5 runtime **and** a character package updated for the fix. Press **F10** once if the game is running. [Release notes](https://github.com/Farewell-in-a-Dream/APMI-TTL/releases/latest)
-- **Authors:** For ordinary translucent fabric, use `DrawV2` on just that mesh and set `opacity` to the desired value (`0` = invisible, `255` = opaque). Use `DrawV3` if you need a mask, or `DrawV4` for a thin two-sided mesh. Existing fixed values stay the same. To enable the sky fix on an existing mod, update the character’s [scene callbacks](docs/APMITTL-Author-Guide-en.md#callbacks). For a new mod, follow the [complete fixed-opacity INI example](docs/APMITTL-Author-Guide-en.md#abi).
+**Players:** Extract all of [APMITTL.zip](https://github.com/Farewell-in-a-Dream/APMI-TTL/releases/latest/download/APMITTL.zip) into the loader’s `Mods` folder and update the character mod as well. The cape fix needs a character mod that supports it. If the game is running, press **F10** once.
+
+**Authors:** For uniform transparency, just set the garment’s opacity. No mask or slider is needed. Assign a black-and-white DDS to the garment only if you want fully transparent cutouts. [INI examples](docs/APMITTL-Author-Guide-en.md#abi) · [Updating an existing character mod](docs/APMITTL-Author-Guide-en.md#callbacks)
 
 ## License
 

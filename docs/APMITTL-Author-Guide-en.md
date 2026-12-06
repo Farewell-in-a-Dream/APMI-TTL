@@ -4,16 +4,16 @@
 
 <a id="ttl-interface-5"></a>
 
-## What changed?
+## What changed
 
-- **Interface 4 → 5: fixed missing fabric edges against the sky.** A translucent cape could look right over the body but disappear where the sky was drawn over it. The new callbacks composite the fabric after the sky. No texture edits or higher opacity are needed.
-- **Coming from interface 2?** Interface 3 added binary masks: white lace holes stay open while black fabric uses the authored opacity. Interface 4 added thin-fabric mode so the two sides of one piece do not blend twice and leave a dark seam. Plain fixed opacity still uses `DrawV2`.
+- Fixed a translucent cape looking right in front of the character but disappearing in places against the sky.
+- Added **DDS transparency masks**. To cut holes in lace, paint the holes white and the fabric black in a black-and-white DDS. White areas are fully transparent; black areas keep the opacity you set for the garment.
 
 ## How to use it
 
-1. **Install.** Extract the runtime into the game's `Mods` folder. Keep `APMITTL/APMITTL.ini` and `APMITTL/shaders/` together. Install the character mod separately. For the sky fix, check that `APMITTL.ini` declares `global locked $version = 5` and use a character mod updated for interface 5. Press **F10** if the game is running.
-2. **Set a fixed value.** For example, on the cape's draw use `DrawV2` with `opacity = 100` (about 39% opaque). Leave the clasp's draw alone. Keep the original mesh indices and outfit conditions. No slider, menu, or specific authoring tool is required. [Complete INI example](#abi)
-3. **Upgrade an existing mod.** Keep its draw calls and opacity values. For offscreen transparency, add the **pre-lighting and post-sky callbacks** from the [callback example](#callbacks), keeping the existing post-lighting and end-of-frame notifications. Updating the runtime alone does not add these calls to an old character mod.
+**Players:** Extract all of `APMITTL.zip` into the loader’s `Mods` folder and update the character mod as well. The cape fix needs a character mod that supports it. If the game is running, press **F10** once.
+
+**Authors:** For uniform transparency, just set the garment’s opacity. No mask or slider is needed. Assign a black-and-white DDS to the garment only if you want fully transparent cutouts. [INI examples](#abi) · [Updating an existing character mod](#callbacks)
 
 ---
 
