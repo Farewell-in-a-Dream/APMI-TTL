@@ -11,28 +11,19 @@
 
 By **Farewell in a Dream**
 
-APMI-TTL lets an *Azur Promilia* character mod set opacity per mesh, from `0` (fully transparent) to `255` (fully opaque). A cape can use `100`, its cuffs `192`, and its clasp can keep its original material. Multiple character mods share one runtime installation.
+APMI-TTL lets an *Azur Promilia* mod author set the opacity of each mesh. A cape set to `100` has about 39% opacity; its metal clasp can keep the original material. A fixed value needs no slider, menu, or particular Blender add-on.
+
+## What changed in interface 5?
+
+- **Interface 4 → 5: fixed missing fabric edges against the sky.** A translucent cape could look right over the body but disappear where the sky was drawn over it. The new callbacks composite the fabric after the sky. No texture edits or higher opacity are needed.
+- **Coming from interface 2?** Interface 3 added binary masks: white lace holes stay open while black fabric uses the authored opacity. Interface 4 added thin-fabric mode so the two sides of one piece do not blend twice and leave a dark seam. Plain fixed opacity still uses `DrawV2`.
 
 <a id="downloads"></a>
 
-## Download and install
+## How to use it
 
-**[Download APMITTL.zip](https://github.com/Farewell-in-a-Dream/APMI-TTL/releases/latest/download/APMITTL.zip)** · [Release notes](https://github.com/Farewell-in-a-Dream/APMI-TTL/releases/latest) · [English author’s guide](docs/APMITTL-Author-Guide-en.md)
-
-Extract the archive into the loader’s `Mods` directory. The entry point should be `Mods/APMITTL/APMITTL.ini`. Install character mods separately. If the game is running, press **F10** once after replacing the files. Runtime interface **2** has been verified with **APMI 1.2.2.26**.
-
-## Features
-
-| Feature | Behavior |
-|---|---|
-| Per-mesh opacity | A cape and its trim can use different opacity values even when they share a texture. |
-| Opt-in draws | The character mod explicitly submits each selected submesh. Installing the runtime alone adds no per-frame callbacks. |
-| Depth-aware blending | Opaque geometry occludes transparent surfaces behind it. Visible layers blend from far to near. |
-| Material compatibility | The original material supplies the color. Diffuse and normal-map alpha remain available for their existing effects. |
-
-## How it works
-
-A character calls `CommandList\APMITTL\DrawV2` to submit a submesh. The runtime captures front and back surface color and depth. The character mod matches an exact scene shader hash to time the composite and sends notifications only in frames in which it submitted geometry. APMI-TTL does not use `ShaderRegex`. The author’s guide covers callbacks, layer limits and testing.
+- **Players:** Install the character mod and extract [APMITTL.zip](https://github.com/Farewell-in-a-Dream/APMI-TTL/releases/latest/download/APMITTL.zip) into the loader’s `Mods` folder. Look for `Mods/APMITTL/APMITTL.ini`; keep the entire `shaders/` folder next to it. One copy serves all characters. For the sky fix, use an interface 5 runtime **and** a character package updated for the fix. Press **F10** once if the game is running. [Release notes](https://github.com/Farewell-in-a-Dream/APMI-TTL/releases/latest)
+- **Authors:** For ordinary translucent fabric, use `DrawV2` on just that mesh and set `opacity` to the desired value (`0` = invisible, `255` = opaque). Use `DrawV3` if you need a mask, or `DrawV4` for a thin two-sided mesh. Existing fixed values stay the same. To enable the sky fix on an existing mod, update the character’s [scene callbacks](docs/APMITTL-Author-Guide-en.md#callbacks). For a new mod, follow the [complete fixed-opacity INI example](docs/APMITTL-Author-Guide-en.md#abi).
 
 ## License
 

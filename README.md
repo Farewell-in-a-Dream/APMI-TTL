@@ -11,28 +11,19 @@
 
 作者 **Farewell in a Dream**
 
-APMI-TTL 让《蓝色星原：旅谣》的角色 MOD 按网格指定不透明度，从 `0`（完全透明）到 `255`（完全不透明）。例如外披填 `100`，袖口填 `192`，金属扣继续按原材质绘制。多个角色可以共用一份前置。
+APMI-TTL 让《蓝色星原：旅谣》的 MOD 作者按网格设置不透明度。例如给外披填 `100`，就是约 39% 不透明，金属扣仍用原材质。用固定值不需要滑块、面板或指定的 Blender 插件。
+
+## 接口 5 相比上一版改了什么？
+
+- **接口 4 → 5：修复天空盖住衣边。** 半透明衣物在身体前能看见、伸到天空背景上却缺一截，是天空后画造成的。接口 5 让这件衣物在对应天空画完后再合成，不用改贴图或调高不透明度。
+- **如果从接口 2 升级**：接口 3 新增二值遮罩，蕾丝的白孔保持透明，黑色布面用作者设定的值；接口 4 新增薄布模式，避免同一片布正反面叠画出深色硬线。普通固定不透明度沿用原来的 `DrawV2`。
 
 <a id="downloads"></a>
 
-## 下载与安装
+## 怎么用
 
-**[下载 APMITTL.zip](https://github.com/Farewell-in-a-Dream/APMI-TTL/releases/latest/download/APMITTL.zip)** · [发行说明](https://github.com/Farewell-in-a-Dream/APMI-TTL/releases/latest) · [中文作者手册](docs/APMITTL-Author-Guide-zh-CN.md)
-
-将压缩包解压到蓝原加载器的 `Mods`，确认入口位于 `Mods/APMITTL/APMITTL.ini`。角色包单独安装。游戏运行中替换文件后，可按一次 **F10** 重载。当前运行库接口为 **2**，已验证加载器为 **APMI 1.2.2.26**。
-
-## 主要功能
-
-| 功能 | 行为 |
-|---|---|
-| 逐网格不透明度 | 共用同一张贴图的外披与饰边，也可以分别设置不透明度。 |
-| 按角色调用 | 角色 MOD 显式提交选中的子网格。单装前置时没有每帧回调。 |
-| 按深度混合 | 实体遮挡后方的透明表面，可见层从远到近合成。 |
-| 材质兼容 | 保留原材质颜色，底色图和法线图的 Alpha 通道仍可用于原有效果。 |
-
-## 实现方式
-
-角色调用 `CommandList\APMITTL\DrawV2` 后，前置分别捕获网格正面和背面的颜色与深度。角色包通过精确的场景着色器哈希识别合成时机，只在本帧实际提交过几何时通知前置。APMI-TTL 不使用 `ShaderRegex`。具体回调、层数限制和测试方法见作者手册。
+- **玩家：** 安装角色 MOD，把 [APMITTL.zip](https://github.com/Farewell-in-a-Dream/APMI-TTL/releases/latest/download/APMITTL.zip) 解压到加载器的 `Mods`，确认有 `Mods/APMITTL/APMITTL.ini` 和同目录的完整 `shaders/`。多个角色只装一份。要修复天空前缺边，**前置选接口 5，角色包也要换成作者已适配的版本**。游戏开着时按一次 **F10**。[发行说明](https://github.com/Farewell-in-a-Dream/APMI-TTL/releases/latest)
+- **作者：** 普通半透明只需让目标网格用 `DrawV2`，把 `opacity` 设为所需数值（`0` 隐藏，`255` 不透明）。有镂空遮罩才选 `DrawV3`，双面薄布选 `DrawV4`。旧包已有的固定值不用改；要修复天空缺边，更新角色的[场景回调](docs/APMITTL-Author-Guide-zh-CN.md#callbacks)。第一次接入可直接看[固定值的完整 INI 示例](docs/APMITTL-Author-Guide-zh-CN.md#abi)。
 
 ## 使用许可
 
