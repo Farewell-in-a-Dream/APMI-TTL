@@ -9,6 +9,8 @@
 - Fixed a translucent cape looking right in front of the character but disappearing in places against the sky.
 - Added **DDS transparency masks**. To cut holes in lace, paint the holes white and the fabric black in a black-and-white DDS. White areas are fully transparent; black areas keep the opacity you set for the garment.
 
+This update has been tested in-game.
+
 ## How to use it
 
 **Players:** Extract all of `APMITTL.zip` into the loader’s `Mods` folder and update the character mod as well. The cape fix needs a character mod that supports it. If the game is running, press **F10** once.

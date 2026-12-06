@@ -18,6 +18,8 @@ APMI-TTL lets an *Azur Promilia* mod author set the opacity of each mesh. A cape
 - Fixed a translucent cape looking right in front of the character but disappearing in places against the sky.
 - Added **DDS transparency masks**. To cut holes in lace, paint the holes white and the fabric black in a black-and-white DDS. White areas are fully transparent; black areas keep the opacity you set for the garment.
 
+This update has been tested in-game.
+
 <a id="downloads"></a>
 
 ## How to use it
